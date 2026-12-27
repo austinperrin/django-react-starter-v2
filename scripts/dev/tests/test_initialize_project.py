@@ -35,6 +35,12 @@ class ProjectInitializationTests(unittest.TestCase):
       target = self.root / name
       target.parent.mkdir(parents=True, exist_ok=True)
       shutil.copy2(SOURCE / name, target)
+    chooser = self.root / '.github/ISSUE_TEMPLATE/config.yml'
+    chooser.write_text(chooser.read_text().replace(
+      'https://github.com/austinperrin/django-react-starter-v2',
+      'https://github.com/austinperrin/scaffolding'))
+    (self.root / '.github/CODEOWNERS').write_text(
+      '# Example owner\n# * @your-maintainer\n')
     self.git('init', '-q', '-b', 'main')
     self.git('config', 'user.name', 'Fixture Maintainer')
     self.git('config', 'user.email', 'fixture@example.test')
