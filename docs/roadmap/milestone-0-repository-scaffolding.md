@@ -25,8 +25,8 @@ effort to build these practices. Plan the next project goal as Milestone 1 using
 
 ## Verification
 
-The project setup pull request records this repository's local and hosted checks,
-reporting contacts, and live settings. Recheck GitHub controls when ownership,
+The [starter verification record](../architecture/starter-verification.md) links
+this repository's setup evidence and outstanding checks. Recheck GitHub controls when ownership,
 workflows, or review policy changes by following the
 [GitHub configuration runbook](../runbooks/configure-github.md). A copied workflow
 does not activate repository settings on its own.
