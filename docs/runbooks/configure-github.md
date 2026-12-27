@@ -14,9 +14,8 @@ checklist owns the required controls and check names.
 
 - Identify the target repository, its default branch, visibility, applicable
   organization rules, and a maintainer with permission to change its settings.
-- Complete the [identity and contact setup](initialize-repository.md#set-identity-and-reporting-contacts)
-  for identity and reporting contacts before inviting reports or relying on
-  the issue forms.
+- Confirm the project identity and reporting contacts before inviting
+  reports or relying on the issue forms.
 - Confirm `.github/workflows/`, `.github/dependabot.yml`, and the scripts they call
   are on the default branch. Have a representative pull request available for
   observing check names and results.
@@ -117,4 +116,4 @@ security scanner to make a PR mergeable.
 - [Repository settings checklist](../architecture/repository-settings.md) - Required controls and evidence.
 - [CI workflows and enforcement](../architecture/ci-cd.md) - Workflow behavior and limitations.
 - [Git workflow](../standards/git-workflow.md) - Branch, PR, and merge policy.
-- [Initialize a project repository](initialize-repository.md) - Identity and reporting-contact setup.
+- [Security policy](../../SECURITY.md) - Private reporting channels.
