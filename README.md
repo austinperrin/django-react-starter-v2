@@ -2,9 +2,8 @@
 
 A repository starting point for Django REST Framework and React/Vite TypeScript
 projects, with shared standards, structured documentation, and automated checks.
-This project aims to provide a simplified replacement for the existing
-django-react-starter. The application baseline is planned and has not yet been
-implemented; see the [roadmap](docs/roadmap/README.md) for progress.
+The application baseline is planned and has not yet been implemented; see the
+[roadmap](docs/roadmap/README.md) for progress.
 
 ## Start a Project
 
