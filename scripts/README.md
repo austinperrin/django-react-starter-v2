@@ -18,7 +18,6 @@ tests additionally require Python 3.9 or newer with its standard library.
 | [setup.sh](dev/setup.sh) | Configures the local commit-message hook after checking for conflicts | `./scripts/dev/setup.sh` |
 | [new-adr.sh](dev/new-adr.sh) | Creates the next numbered Proposed ADR from the current template | `./scripts/dev/new-adr.sh "Choose storage"` |
 | [clean.sh](dev/clean.sh) | Previews disposable ignored files; deletes only with `--apply` | `./scripts/dev/clean.sh --dry-run` |
-| [initialize-project.py](dev/initialize-project.py) | Previews or applies one-time project setup and cleanup | `python3 scripts/dev/initialize-project.py --help` |
 
 Setup resolves the repository from its own location, so it can also be invoked by
 path from another working directory. It sets this checkout's local
@@ -32,18 +31,6 @@ any integration with the existing hooks before enabling this configuration.
 See [local Git hooks](../.githooks/README.md) for validation scope and the
 [Git workflow](../docs/standards/git-workflow.md) for the canonical conventions.
 Run setup again in each new clone that should use these hooks.
-
-## One-Time Project Initialization
-
-The [initialization runbook](../docs/runbooks/initialize-repository.md) owns the
-setup order. `initialize-project.py configure` previews the issue chooser URL and
-reporting-contact replacements; `finish` previews a project-owned Milestone 0
-record and removal of one-time files. Each stage requires `--apply` to write
-changes. The helper checks the destination GitHub remote, refuses modified
-removal candidates, and checks documentation after applying changes. It leaves
-the root README, review owners, ADR outcomes, and live repository settings for
-the maintainer to resolve. To keep the monitored scaffold reporting address, pass
-`--retain-source-contact` to both `configure` and `finish`.
 
 ## ADR Generation
 
