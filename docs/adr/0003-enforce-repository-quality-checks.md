@@ -17,8 +17,8 @@ broken navigation, configuration errors, and accidental credential exposure.
 
 This record selects an approach for enforcing the repository's established
 standards without choosing an application language or package manager. The
-[secret-management decision](0002-secret-management.md) remains separate and
-Proposed. Approval of an approach does not prove its implementation.
+[secret-management decision](0002-secret-management.md) remains separate.
+Approval of an approach does not prove its implementation.
 
 ## 2. Decision Drivers
 

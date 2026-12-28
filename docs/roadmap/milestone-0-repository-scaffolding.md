@@ -31,9 +31,9 @@ workflows, or review policy changes by following the
 [GitHub configuration runbook](../runbooks/configure-github.md). A copied workflow
 does not activate repository settings on its own.
 
-[ADR-0002](../adr/0002-secret-management.md) and
-[ADR-0004](../adr/0004-release-versioning.md) remain Proposed. Decide their
-outcomes when the project has the relevant requirements and decision maker.
+[ADR-0002](../adr/0002-secret-management.md) records the accepted secret
+management approach. [ADR-0004](../adr/0004-release-versioning.md) remains
+Proposed until the project decides its release policy.
 
 ## Related Documents
 

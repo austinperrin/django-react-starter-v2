@@ -9,9 +9,9 @@ the outcome privately. Start when a contributor reports an exposure, a scanner
 flags a possible credential, or provider activity suggests unauthorized use.
 The [security policy](../../SECURITY.md) owns immediate handling and reporting.
 
-This procedure applies regardless of where credentials are stored. It does not
-select the storage or delivery approach left open in
-[ADR-0002](../adr/0002-secret-management.md).
+This procedure applies regardless of where credentials are stored. The
+[secret management decision](../adr/0002-secret-management.md) describes the
+project's selected reference approach.
 
 ## Prerequisites and Access
 
@@ -105,6 +105,6 @@ remaining risks. A successful scanner run does not by itself close the incident.
 ## Related Documents
 
 - [Security policy](../../SECURITY.md) - Immediate handling and private reporting.
-- [ADR-0002: Secret Management](../adr/0002-secret-management.md) - Pending storage and delivery decision.
+- [ADR-0002: Secret Management](../adr/0002-secret-management.md) - Storage and delivery decision.
 - [External checks and installation](../architecture/external-checks.md#gitleaks) - Scanner scope and limitations.
 - [Repository ownership](../standards/ownership.md) - Maintainer responsibilities.

@@ -2,10 +2,11 @@
 
 [Docs](../README.md) > [ADR](README.md) > ADR-0002
 
-* **Status**: Proposed
+* **Status**: Accepted
 * **Date**: 2026-11-07
 * **Authors**: @austinperrin
-* **Deciders**: Pending assignment by the project
+* **Deciders**: @austinperrin
+* **Approval Date**: 2026-12-28
 
 ## 1. Context and Problem Statement
 
@@ -13,13 +14,13 @@ The project needs to decide how secrets are stored, supplied to its
 applications and automation, and maintained over time. Local development, CI,
 and deployed environments can have different requirements.
 
-This ADR provides options for that decision. No storage mechanism, provider,
-configuration file format, or application integration is selected by this record.
-Keep this record Proposed until the project records and approves its choice.
+This ADR selects OpenBao as a working reference for managed secrets, with a
+replaceable integration boundary. Application and deployment integrations are not
+implemented yet.
 
-A project that does not yet need secrets can leave this decision open. Revisit it
-before introducing a workload or integration that requires credentials. Repository
-setup alone does not require creating a secret store or configuration file.
+The project can defer implementation until a workload or integration requires
+credentials. Repository setup alone does not require creating a secret store or
+configuration file.
 
 The repository's [ignore rules](../../.gitignore) exclude common local credential
 files. They do not determine how the project must store or deliver secrets.
@@ -58,36 +59,53 @@ illustrates platform storage and delivery for CI; it is an example, not a select
 
 ## 4. Decision Outcome
 
-**Pending.** Complete the following for the project. Mark an environment
-Not applicable if the project does not use it.
+**Selected approach:** Use OpenBao for development secrets and as a reference
+for deployed workloads. Keep provider-specific integration at a narrow runtime
+boundary. Permit a reviewed replacement that supports scoped identities, audit,
+rotation, revocation, protected transport and storage, and tested local and
+deployment paths.
 
 | Environment | Secret source and storage | Delivery mechanism | Reason for selection |
 | :--- | :--- | :--- | :--- |
-| Local development | Pending | Pending | Pending |
-| CI | Pending | Pending | Pending |
-| Production, if applicable | Pending | Pending | Pending |
-| Other environments, if applicable | Pending | Pending | Pending |
+| Local development | OpenBao, with an individual developer identity and limited development access | An OpenBao Agent renders a restricted runtime file outside the repository; the backend reads and validates it. Prefer memory-backed storage where available and remove the file when the service stops. | Provide a working managed-secret path without a shared static manager token or project-local dotenv file. |
+| CI | Disposable test values generated within each job | Supply isolated test configuration without OpenBao access or project secrets, including for fork PRs. | Keep tests reproducible and independent of a manager account; test values are not a production fallback. |
+| Deployment, if applicable | OpenBao or a reviewed replacement, using a scoped workload identity | Choose and verify the delivery integration for the deployment platform. | Limit access to the service and environment; platform and identity details remain open. |
+| Other environments, if applicable | Pending | Pending | Define when needed. |
 
-- **Decision owner**: Pending.
-- **Selected tools or providers**: Pending.
-- **Alternatives declined and reasons**: Pending.
-- **Approval date**: Pending.
+- **Decision owner**: @austinperrin.
+- **Reference provider**: OpenBao.
+- **Alternatives**: Project-local dotenv files and default passwords do not meet
+  the managed-access goal. Environment injection and direct application
+  retrieval remain possible deployment choices, but require review of their
+  exposure, authentication, and lifecycle trade-offs.
+- **Approval date**: 2026-12-28.
+
+Keep live values out of Git, images, command arguments, and project-local dotenv
+files. Do not fall back silently to default credentials. The Django signing key
+must remain stable across restarts; plan and test key rotation. If database
+credentials have a limited lifetime, define and test renewal or workload restart
+before expiry. Secrets can still be exposed through process memory, diagnostics,
+or logging, regardless of the delivery method.
 
 ## 5. Consequences and Trade-offs
 
-Complete these after selecting an approach:
-
-- **Benefits for this project**: Pending.
-- **Accepted limitations and risks**: Pending.
-- **Operational ownership and ongoing cost**: Pending.
-- **Conditions that would trigger reconsideration**: Pending.
+- **Potential benefits**: A managed reference path with scoped access and a
+  boundary that permits a different provider after review.
+- **Limitations and risks**: The manager adds local setup and availability
+  dependencies. Runtime files need access controls and cleanup, and running
+  processes still hold secret values in memory.
+- **Operational ownership and ongoing cost**: Maintainers must plan identities,
+  access policies, audit, rotation, transport, backups, and recovery. Infrastructure
+  and maintenance still have costs even when self-hosted.
+- **Conditions that would trigger reconsideration**: Deployment requirements,
+  provider support, operating cost, or a better delivery mechanism.
 
 ## 6. Implementation and Verification
 
-Repository setup must not create `.env` files, install a secret loader, or require
-a provider solely because this Proposed record exists. Introduce configuration
-examples and integrations only when the project has selected an approach and has
-a concrete need for them.
+Do not create secret files or install a provider solely because this decision is
+accepted. When needed, implement and document a working local OpenBao Agent path
+before claiming that managed local startup is supported.
+Select deployment identity and integration when a target is known.
 
 Record the work needed to implement and verify the decision. This is a decision
 checklist; put operational commands in the project's canonical runbooks
