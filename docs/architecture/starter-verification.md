@@ -28,18 +28,25 @@ On 2026-12-27, the following results were recorded for this repository:
 | Required title check | An invalid title [failed the check](https://github.com/austinperrin/django-react-starter-v2/actions/runs/52193058892) and GitHub reported the PR as blocked. Restoring the original title [passed](https://github.com/austinperrin/django-react-starter-v2/actions/runs/52193098801), and the merge state returned to clean. No merge was attempted. |
 | Security and labels | Vulnerability alerts were enabled, and the missing `dependencies`, `github-actions`, and `breaking-change` labels were created. The maintainer confirmed that the reporting address receives email and is monitored; no separate delivery test was performed. |
 
+On 2026-12-28, after initialization merged into `main`, the following checks ran:
+
+| Area | Evidence and limits |
+| :--- | :--- |
+| Issue chooser and policy links | The maintainer confirmed that the signed-in issue chooser shows the bug and feature forms and the Security Vulnerability link. The security policy, contribution guide, and Git workflow destinations returned HTTP 200. |
+| CODEOWNERS | GitHub's validation endpoint reported no errors for `main`. Review requests have not been exercised. |
+| Security response | The maintainer confirmed the security policy's 48-hour acknowledgment target. |
+| Credential scanning | The first [scheduled scan](https://github.com/austinperrin/django-react-starter-v2/actions/runs/52304925211) passed on the pre-merge default-branch commit. A [manual scan](https://github.com/austinperrin/django-react-starter-v2/actions/runs/52350819095) passed on merged commit `5de7ca3`, including full-history checkout, redacted scanning, and the unchanged-checkout check. |
+| Dependabot | A [GitHub Actions update job](https://github.com/austinperrin/django-react-starter-v2/actions/runs/52274000334) passed on the pre-merge default branch. No Dependabot update PR was available to review. |
+
 ## Outstanding Verification
 
 The maintainer should complete these cases and record their evidence when available:
 
-- After merge, verify the issue chooser and policy links on the default branch.
-  Review the security policy's acknowledgment target.
 - Verify CODEOWNERS review requests and revisit independent approval when another
   eligible reviewer is available. Exercise fork contribution behavior when the
   first external contribution arrives.
-- Inspect the first scheduled credential scan and the first applicable Dependabot
-  update. Assess private vulnerability reporting and Dependabot security updates
-  as the project needs them.
+- Inspect the first applicable Dependabot update PR. Assess private vulnerability
+  reporting and Dependabot security updates as the project needs them.
 - Trust the inspected deletion and force-push rules for now; enforcement has not
   been separately exercised. Revisit their verification if the rules change.
 
